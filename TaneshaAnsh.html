@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Tanesha ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: #fff0f6;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    /* Envelope screen */
+    #envelope {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        background: pink;
+        cursor: pointer;
+    }
+
+    #envelope h1 {
+        background: white;
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        font-size: 30px;
+    }
+
+    /* Pages Container */
+    #pages {
+        display: none;
+        padding: 40px 20px;
+    }
+
+    .page {
+        display: none;
+        font-size: 22px;
+        line-height: 1.6;
+        padding: 20px;
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    #nextBtn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 18px;
+        background: #ff4d79;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #nextBtn:hover {
+        background: #ff1a5c;
+    }
+
+    /* Falling roses */
+    .rose {
+        position: fixed;
+        top: -50px;
+        font-size: 30px;
+        animation: fall linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-50px); }
+        to { transform: translateY(110vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Envelope Screen -->
+<div id="envelope">
+    <h1>Tap to Open • Tanesha ❤️</h1>
+</div>
+
+<!-- Pages -->
+<div id="pages">
+    <div id="page1" class="page">Page 1<br><br>
+        Tanesha, from the moment I met you, my heart has had only one home—your smile.
+        Every day you give me a reason to love deeper, dream bigger, and be better.
+        You are the calm to my storms and the joy in all my quiet moments.
+    </div>
+
+    <div id="page2" class="page">Page 2<br><br>
+        I love the way you laugh, the way your eyes brighten a room, and the way you care so deeply.
+        Being loved by you feels like the greatest gift in the world, and I treasure every second of it.
+        You are my happiness wrapped in a human form.
+    </div>
+
+    <div id="page3" class="page">Page 3<br><br>
+        Every day with you feels like a new adventure, even if we do nothing at all.
+        You make ordinary moments magical just by being there.
+        My heart chooses you—again and again, without hesitation.
+    </div>
+
+    <div id="page4" class="page">Page 4<br><br>
+        I love your voice, your energy, your kindness, your strength.
+        I love how you make me want to be the best version of myself.
+        I love how you understand me without me saying a word.
+        With you, everything feels right.
+    </div>
+
+    <div id="page5" class="page">Page 5<br><br>
+        Tanesha… I love you endlessly, faithfully, and without limits.<br><br>
+        ❤️ I LOVE YOU ❤️
+    </div>
+
+    <button id="nextBtn">Click to Turn Page</button>
+</div>
+
+<script>
+    const envelope = document.getElementById('envelope');
+    const pages = document.getElementById('pages');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentPage = 1;
+
+    // Open envelope
+    envelope.onclick = () => {
+        envelope.style.display = "none";
+        pages.style.display = "block";
+        document.getElementById("page1").style.display = "block";
+        startRoses();
+    };
+
+    // Turn pages
+    nextBtn.onclick = () => {
+        document.getElementById("page" + currentPage).style.display = "none";
+        currentPage++;
+
+        if (currentPage <= 5) {
+            document.getElementById("page" + currentPage).style.display = "block";
+        } else {
+            nextBtn.style.display = "none";
+        }
+    };
+
+    // Falling roses
+    function startRoses() {
+        setInterval(() => {
+            let rose = document.createElement("div");
+            rose.classList.add("rose");
+            rose.innerHTML = "🌹";
+            rose.style.left = Math.random() * 100 + "vw";
+            rose.style.animationDuration = (4 + Math.random() * 5) + "s";
+            document.body.appendChild(rose);
+
+            setTimeout(() => { rose.remove(); }, 10000);
+        }, 400);
+    }
+</script>
+
+</body>
+</html>
